@@ -107,6 +107,22 @@ npm config set registry https://registry.npmjs.org
 
 镜像站可能滞后于官方版本，升级时注意版本号。
 
+### 3.4 安装阶段需要网络（npm 源）
+
+`npm install -g @anthropic-ai/claude-code` 这一步**需要访问 npm 仓库**：
+
+- 默认源是境外的 `https://registry.npmjs.org/`，会下载小体积的包装包 `@anthropic-ai/claude-code`，以及对应平台的原生二进制包（如 `@anthropic-ai/claude-code-linux-x64`，约 300 MB+）；
+- 国内一般能访问 npmjs，但可能较慢；慢就换国内镜像（见 3.3）；
+- 这一步和模型对话无关：安装完成后、配置正确时，对话只访问 `api.deepseek.com`，**不需要** Anthropic 的网络。
+
+如果目标机器完全不能上网，可以在**相同操作系统 / CPU 架构**的联网机器上准备好再离线搬运：
+
+1. 在联网机器上正常执行 `npm install -g @anthropic-ai/claude-code`；
+2. 把整个已安装目录（`.../lib/node_modules/@anthropic-ai/claude-code`）拷到目标机；其中 `bin/claude.exe` 是原生独立二进制，也可以单独拷出来放到 `PATH` 中（如 `~/.local/bin/claude`，并 `chmod +x`）；
+3. 在目标机执行 `claude --version` 确认可运行。
+
+> 运行时不一定需要 Node，但用 npm 安装 / 升级包时需要 Node 和 npm 环境。
+
 ---
 
 ## 4. 获取 DeepSeek API Key
